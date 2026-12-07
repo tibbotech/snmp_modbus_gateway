@@ -228,7 +228,7 @@ The **Config** tab provides options for setting the `Polling Interval` and `Debu
 
 > **NOTE:** The supported `Polling Interval` range is 0.1 to 60 seconds.
 
-![Device Console Settings, Config tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_config.png)
+![Device Console Settings, Config tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_config_rev2.png)
 
 <a id="424-network"></a>
 #### 4.2.4 Network [↑](#bookmarks "Back to Bookmarks")
