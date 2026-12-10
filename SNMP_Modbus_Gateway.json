@@ -7,7 +7,15 @@
     "runtime": "zephyr",
     "featureFlags": [],
     "featureFlagMap": {},
-    "skus": [],
+    "skus": [
+        {
+            "id": "mxh7juj51ffln49c8cg",
+            "name": "SNMP Modbus Gateway Ethernet",
+            "partNumber": "mb-snmp-eth",
+            "description": "",
+            "flags": {}
+        }
+    ],
     "features": [
         {
             "id": "boardsetting",
