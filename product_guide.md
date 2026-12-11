@@ -19,9 +19,10 @@
     - [4.2.1 General](#421-general)
     - [4.2.2 Info](#422-info)
     - [4.2.3 Config](#423-config)
-    - [4.2.4 Network](#424-network)
-    - [4.2.5 SNMP](#425-snmp)
-    - [4.2.5.1 Scalar Instance Object-ID](#4251-scalar-instance-object-id)
+    - [4.2.4 Serial](#424-serial)
+    - [4.2.5 Network](#425-network)
+    - [4.2.6 SNMP](#426-snmp)
+    - [4.2.6.1 Scalar Instance Object-ID](#4261-scalar-instance-object-id)
   - [4.3 Log](#43-log)
   - [4.4 System](#44-system)
     - [4.4.1 Reboot Device](#441-reboot-device)
@@ -32,8 +33,9 @@
   - [5.3 Connect to the Device Console](#53-connect-to-the-device-console)
   - [5.4 Configure Settings](#54-configure-settings)
     - [5.4.1 Polling Interval](#541-polling-interval)
-    - [5.4.2 Network](#542-network)
-    - [5.4.3 SNMP](#543-snmp)
+    - [5.4.2 Serial](#542-serial)
+    - [5.4.3 Network](#543-network)
+    - [5.4.4 SNMP](#544-snmp)
   - [5.5 Configure Modbus Mapping](#55-configure-modbus-mapping-in-table_devices_input)
   - [5.6 Restart Device](#56-restart-device)
   - [5.7 Verify Modbus Polled Data in `TABLE_DEVICES_OUTPUT`](#57-verify-modbus-polled-data-in-table_devices_output)
@@ -57,6 +59,7 @@
       - [5.10.5.1 Send 1st Reboot Signal](#51051-send-1st-reboot-signal)
       - [5.10.5.2 Verify 1st Reboot Signal](#51052-verify-1st-reboot-signal)
       - [5.10.5.3 Send 2nd Reboot Signal within 10 Seconds](#51053-send-2nd-reboot-signal-within-10-seconds)
+  - [5.11 SNMPv3](#511-snmpv3)
 - [6. Commissioning checklist](#6-commissioning-checklist)
 - [7. Troubleshooting](#7-troubleshooting)
 
@@ -212,14 +215,14 @@ and daylight saving time.
 
 > **NOTE:** Web Admin Username: `admin`
 
-![Device Console Settings, General tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_general.png)
+![Device Console Settings, General tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_general_rev2.png)
 
 <a id="422-info"></a>
 #### 4.2.2 Info [↑](#bookmarks "Back to Bookmarks")
 
 The **Info** tab shows the current and maximum number of `TABLE_DEVICES_INPUT` records.
 
-![Device Console Settings, Info tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_info_rev2.png)
+![Device Console Settings, Info tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_info_rev3.png)
 
 <a id="423-config"></a>
 #### 4.2.3 Config [↑](#bookmarks "Back to Bookmarks")
@@ -228,10 +231,27 @@ The **Config** tab provides options for setting the `Polling Interval` and `Debu
 
 > **NOTE:** The supported `Polling Interval` range is 0.1 to 60 seconds.
 
-![Device Console Settings, Config tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_config_rev2.png)
+![Device Console Settings, Config tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_config_rev3.png)
 
-<a id="424-network"></a>
-#### 4.2.4 Network [↑](#bookmarks "Back to Bookmarks")
+<a id="424-serial"></a>
+#### 4.2.4 Serial [↑](#bookmarks "Back to Bookmarks")
+
+Use the **Serial** tab to configure the RS-485 serial communication settings
+for Tibbit 05.  
+Set the `baud rate`, `parity`, and `data bits` to match the connected
+Modbus RTU device.  
+Restart the gateway after changing these settings.
+
+> **NOTE:**
+> - By default, the `baud rate` is set to `38400`.
+> - Set the **correct baud rate** for the connected Modbus device. An incorrect baud rate may result in **missing** or **incorrect** data.
+
+<br>
+
+![Device Console Settings, Serial tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_serial.png)
+
+<a id="425-network"></a>
+#### 4.2.5 Network [↑](#bookmarks "Back to Bookmarks")
 
 In the **Network** tab, you can enable DHCP or configure a static Ethernet IP
 address, netmask, and gateway.
@@ -241,15 +261,15 @@ address, netmask, and gateway.
 > - DHCP may assign a different IP address and interrupt your Device Console connection.
 > - To keep the device reachable at a known address, a **static** IP address is recommended.
 
-![Device Console Settings, Network tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_network.png)
+![Device Console Settings, Network tab](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_network_rev2.png)
 
-<a id="425-snmp"></a>
-#### 4.2.5 SNMP [↑](#bookmarks "Back to Bookmarks")
+<a id="426-snmp"></a>
+#### 4.2.6 SNMP [↑](#bookmarks "Back to Bookmarks")
 
-Use the **SNMP** tab to configure how your monitoring system connects to the gateway.
+Use the **SNMP** tab to configure how your monitoring system connects to the gateway.  
 You can set the SNMP port, read and write community strings, device description, system object ID, and SNMPv3 user and security settings.
 
-![Device Console Settings, SNMP basic settings](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_snmp_basic_settings.png)
+![Device Console Settings, SNMP basic settings](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_snmp_basic_settings_rev2.png)
 
 > **NOTE:**
 > - **Read:** Use SNMP monitoring software to read gateway values with `snmpget` or `snmpwalk`.
@@ -260,8 +280,8 @@ You can set the SNMP port, read and write community strings, device description,
 
 ![Device Console Settings, SNMPv3 security settings](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_settings_snmp_security_settings.png)
 
-<a id="4251-scalar-instance-object-id"></a>
-#### 4.2.5.1 Scalar Instance Object-ID [↑](#bookmarks "Back to Bookmarks")
+<a id="4261-scalar-instance-object-id"></a>
+#### 4.2.6.1 Scalar Instance Object-ID [↑](#bookmarks "Back to Bookmarks")
 
 Each mapped gateway value is available through a **full SNMP OID**.
 Its composition is:
@@ -395,9 +415,9 @@ Using your preferred web browser, navigate to [http://192.168.1.40](http://192.1
 <a id="54-configure-settings"></a>
 ### 5.4 Configure Settings [↑](#bookmarks "Back to Bookmarks")
 
-Open **Settings** in the Device Console. Review the network, SNMP, and polling
-settings required for your installation. Restart the device after making any
-changes so that the new settings are applied.
+Open **Settings** in the Device Console. Review the serial, network, SNMP, and
+polling settings required for your installation. Restart the device after
+making any changes so that the new settings are applied.
 
 > For an overview of the available settings, see [Section 4.2, Settings](#42-settings).
 
@@ -408,8 +428,17 @@ Set the **Polling Interval** in the **Config** tab to a value that suits your
 application. This setting determines how often the gateway reads values from
 the connected Modbus device.
 
-<a id="542-network"></a>
-#### 5.4.2 Network [↑](#bookmarks "Back to Bookmarks")
+<a id="542-serial"></a>
+#### 5.4.2 Serial [↑](#bookmarks "Back to Bookmarks")
+
+Check the current settings in the **Serial** tab. Make sure the `baud rate` matches the connected Modbus device. For details about the available settings, see [Section 4.2.4, Serial](#424-serial).
+
+> **NOTE:**
+> - For the Tibbo BP#02, set the `baud rate` to `38400`.
+> - **Other** Modbus devices may require a *different* baud rate. Check the device’s *datasheet* or *manual* for its serial communication settings.
+
+<a id="543-network"></a>
+#### 5.4.3 Network [↑](#bookmarks "Back to Bookmarks")
 
 Choose the network method required by your installation in the **Network**
 tab:
@@ -424,8 +453,8 @@ tab:
 After changing the network settings and restarting the device, reconnect to
 the Device Console using its new IP address.
 
-<a id="543-snmp"></a>
-#### 5.4.3 SNMP [↑](#bookmarks "Back to Bookmarks")
+<a id="544-snmp"></a>
+#### 5.4.4 SNMP [↑](#bookmarks "Back to Bookmarks")
 
 Configure the SNMP port and access credentials required by your monitoring
 system in the **SNMP** tab. Configure either SNMPv2c community strings or
@@ -448,7 +477,7 @@ mapping for each Modbus value that you want to make available through SNMP.
 > - Enter the `DEVICE_ID`, `REG_ADDR`, and `FUNC_CODE` exactly as specified in
 >   the connected field device's Modbus register map or datasheet.
 > - Each `OID_COLUMN` value must be **UNIQUE**. For details, see
->   [Section 4.2.5.1, Scalar Instance Object-ID](#4251-scalar-instance-object-id).
+>   [Section 4.2.6.1, Scalar Instance Object-ID](#4261-scalar-instance-object-id).
 > - `TABLE_DEVICES_INPUT` supports a maximum of **30** mappings.
 > - `OID_COLUMN = 207` is used later in this guide to demonstrate **Write Data
 >   to Modbus**.
@@ -457,7 +486,6 @@ mapping for each Modbus value that you want to make available through SNMP.
 
 ![Device Console Database, TABLE_DEVICES_INPUT](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_webconsole_database_table_devices_input.png)
 
-
 <br>
 
 <a id="56-restart-device"></a>
@@ -465,7 +493,6 @@ mapping for each Modbus value that you want to make available through SNMP.
 
 Restart the device so that the new configuration is applied. Allow up to 20
 seconds for the device to fully boot and become ready for use.
-
 
 > **NOTE:** For details about restarting the device, see
 >  [4.4.1 Reboot Device](#441-reboot-device).
@@ -501,7 +528,7 @@ results, updated at the configured polling interval.
 
 This example uses a Linux computer and SNMPv2c to read the Modbus value
 published by the gateway. The SNMP settings used below are configured in
-[Section 4.2.5, SNMP](#425-snmp).
+[Section 4.2.6, SNMP](#426-snmp).
 
 Use `snmpwalk` to view **ALL** SNMP values available under the gateway's
 `SysObjectID`.
@@ -540,24 +567,7 @@ snmpget -v2c -c public 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.401.0
 > **NOTE:**
 > - Replace `public`, `192.168.1.40`, and `1.3.6.1.4.1.20738.45.46` when
 >   the corresponding settings of your device are different.
-> - SNMPv3 can also be used. Use the username, authentication settings, and
->   privacy settings configured in the Device Console. The general command
->   format is:
->
->   ```text
->   snmpwalk -v3 -l authPriv -u <username> -a <auth-protocol> \
->     -A <authentication-password> -x <privacy-protocol> \
->     -X <privacy-password> <device-ip> <SysObjectID>
->   ```
->
->   ```text
->   snmpget -v3 -l authPriv -u <username> -a <auth-protocol> \
->     -A <authentication-password> -x <privacy-protocol> \
->     -X <privacy-password> <device-ip> <SysObjectID>.1.<OID_COLUMN>.0
->   ```
->
-> - Other SNMP tools can be used instead of the Linux command line. For
->   example, Windows users can use Paessler SNMP Tester.
+
 
 
 
@@ -566,16 +576,20 @@ snmpget -v2c -c public 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.401.0
 <a id="59-write-data-to-modbus"></a>
 ### 5.9 Write Data to Modbus [↑](#bookmarks "Back to Bookmarks")
 
-This section shows how an authorized SNMP client can write a value to a Modbus
-register through the gateway. In this example, `OID_COLUMN 207` identifies the
-configured Modbus write mapping. The SNMP settings used below are configured in
-[Section 4.2.5, SNMP](#425-snmp).
+This section shows how an authorized SNMP client can write a value to a Modbus register through the gateway.  
+In this example, `OID_COLUMN 207` identifies the configured Modbus write mapping.  
+Use the default SNMP settings as described in [Section 4.2.6, SNMP](#426-snmp).
 
 > **NOTE:**
 > - The SNMP write command sends the requested value to the connected Modbus
 >   device.
 > - Use this function only for approved control points and only when it is safe
 >   to change the value on the field device.
+
+> **IMPORTANT:**  
+> &nbsp;&nbsp; *Older* Modbus devices may *respond slowly*.  
+> &nbsp;&nbsp; This can *delay write requests* sent from the SNMP manager through the Modbus Gateway to the Modbus device.  
+> &nbsp;&nbsp; If a *write request times out*, *increase the timeout setting* in your SNMP manager.
 
 <a id="591-read-current-value"></a>
 #### 5.9.1 Read Current Value [↑](#bookmarks "Back to Bookmarks")
@@ -597,8 +611,16 @@ snmpget -v2c -c public 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.207.0
 Use the following command to write the value `4546` to `OID_COLUMN` `207`:
 
 ```bash
-snmpset -v2c -c private 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.207.0 i 4546
+snmpset -v2c -c private -t 5 -r 0 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.207.0 i 4546
 ```
+
+> **NOTE:** If the `snmpset` command times out, increase the timeout with `-t`
+> and set the number of retries to `0` with `-r 0`.
+>
+> For example:
+> ```bash
+> snmpset -v2c -c private -t 5 -r 0 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.207.0 i 4546
+> ```
 
 ![Linux terminal, SNMP set OID 207](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_snmpset_oid_207_write_example.png)
 
@@ -706,6 +728,14 @@ Disable DHCP:
 snmpset -v2c -c private 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65503.0 s disabled
 ```
 
+> **NOTE:** If the `snmpset` command times out, increase the timeout using `-t`
+> and set the number of retries to `0` using `-r 0`.
+>
+> For example:
+> ```bash
+> snmpset -v2c -c private -t 5 -r 0 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65503.0 s disabled
+> ```
+
 ![Linux terminal, SNMP set NET_DHCP](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_snmpset_netdhcp_example.png)
 
 Immediately verify the response:
@@ -726,6 +756,14 @@ Set the device IP address:
 ```bash
 snmpset -v2c -c private 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65505.0 s 192.168.1.121
 ```
+
+> **NOTE:** If the `snmpset` command times out, increase the timeout using `-t`
+> and set the number of retries to `0` using `-r 0`.
+>
+> For example:
+> ```bash
+> snmpset -v2c -c private -t 5 -r 0 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65505.0 s 192.168.1.121
+> ```
 
 ![Linux terminal, SNMP set NET_IP](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_snmpset_netip_example.png)
 
@@ -748,6 +786,14 @@ Set the subnet mask:
 snmpset -v2c -c private 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65506.0 s 255.255.255.0
 ```
 
+> **NOTE:** If the `snmpset` command times out, increase the timeout using `-t`
+> and set the number of retries to `0` using `-r 0`.
+>
+> For example:
+> ```bash
+> snmpset -v2c -c private -t 5 -r 0 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65506.0 s 255.255.255.0
+> ```
+
 ![Linux terminal, SNMP set NET_MASK](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_snmpset_netmask_example.png)
 
 Immediately verify the response:
@@ -768,6 +814,14 @@ Set the gateway address:
 ```bash
 snmpset -v2c -c private 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65504.0 s 192.168.1.1
 ```
+
+> **NOTE:** If the `snmpset` command times out, increase the timeout using `-t`
+> and set the number of retries to `0` using `-r 0`.
+>
+> For example:
+> ```bash
+> snmpset -v2c -c private -t 5 -r 0 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65504.0 s 192.168.1.1
+> ```
 
 ![Linux terminal, SNMP set NET_GATEWAY](https://raw.githubusercontent.com/tibbotech/snmp_modbus_gateway/refs/heads/main/assets/snmp_modbus_gateway_snmpset_netgateway_example.png)
 
@@ -877,6 +931,48 @@ snmpset -v2c -c private 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65520.0 s true
 
 --- 
 
+<a id="511-snmpv3"></a>
+### 5.11 SNMPv3 [↑](#bookmarks "Back to Bookmarks")
+
+Configure an SNMPv3 `username`, `authentication` settings, and `privacy`
+settings in the **Device Console**; see [Section 4.2.6, SNMP](#426-snmp).
+
+Here are the general command formats for `snmpwalk`, `snmpget`, and `snmpset`
+using SNMPv3 with the `authPriv` security level.
+
+> **NOTE:**
+> - Replace the *username*, *protocol*, *password*, *IP address*, and *OID* placeholders with the values configured for your device.
+> - Set `<timeout>` in > seconds and `<retries>` to the number of retries you want the SNMP manager to make.
+
+Use `snmpwalk` to list the available SNMP values:
+
+~~~text
+snmpwalk -v3 -t <timeout> -r <retries> -l authPriv -u <username> -a <auth-protocol> \
+  -A <authentication-password> -x <privacy-protocol> \
+  -X <privacy-password> <device-ip> <SysObjectID>
+~~~
+
+Use `snmpget` to read one value:
+
+~~~text
+snmpget -v3 -t <timeout> -r <retries> -l authPriv -u <username> -a <auth-protocol> \
+  -A <authentication-password> -x <privacy-protocol> \
+  -X <privacy-password> <device-ip> <SysObjectID>.1.<OID_COLUMN>.0
+~~~
+
+Use `snmpset` to write a value:
+
+~~~text
+snmpset -v3 -t <timeout> -r <retries> -l authPriv -u <username> -a <auth-protocol> \
+  -A <authentication-password> -x <privacy-protocol> \
+  -X <privacy-password> <device-ip> <SysObjectID>.1.<OID_COLUMN>.0 <type> <value>
+~~~
+
+> **NOTE:** Other SNMP tools can be used instead of the Linux command line. For example, Windows users can use Paessler SNMP Tester.
+
+
+<br><br>
+
 <a id="6-commissioning-checklist"></a>
 ## 6. Commissioning checklist [↑](#bookmarks "Back to Bookmarks")
 
@@ -885,24 +981,27 @@ snmpset -v2c -c private 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65520.0 s true
 3. Open the Device Console at the device's current IP address.
 4. In **Device Console > Settings > Config**, check the polling interval and
    adjust it if needed.
-5. In **Device Console > Settings > Network**, configure the Ethernet settings
+5. In **Device Console > Settings > Serial**, set the baud rate, parity, and
+   data bits to match the connected Modbus device. See
+   [Section 5.4.2, Serial](#542-serial).
+6. In **Device Console > Settings > Network**, configure the Ethernet settings
    required by the local network.
-6. In **Device Console > Settings > SNMP**, configure the port and access
+7. In **Device Console > Settings > SNMP**, configure the port and access
    credentials required by the SNMP manager.
-7. Restrict management access to authorized hosts.
-8. Gather the Modbus register map, communication parameters, data format, and
+8. Restrict management access to authorized hosts.
+9. Gather the Modbus register map, communication parameters, data format, and
    expected values.
-9. In **Device Console > Database > TABLE_DEVICES_INPUT**, create the
+10. In **Device Console > Database > TABLE_DEVICES_INPUT**, create the
    Modbus-to-SNMP mappings using this information.
-10. Restart the device to apply the mappings and settings.
-11. Confirm that the gateway polls the expected Modbus value.
-12. Run `snmpwalk` on the enterprise branch, then use the returned full scalar
+11. Restart the device to apply the mappings and settings.
+12. Confirm that the gateway polls the expected Modbus value.
+13. Run `snmpwalk` on the enterprise branch, then use the returned full scalar
    OID with `snmpget`.
-13. Where safe, change the physical input or simulated register. Wait for a
+14. Where safe, change the physical input or simulated register. Wait for a
    Modbus poll and confirm that the SNMP value changes.
-14. If enabled, test each write mapping safely. Check the SNMP response and
+15. If enabled, test each write mapping safely. Check the SNMP response and
    verify the field-device register.
-15. After changing settings in the Device Console or via SNMP, verify the
+16. After changing settings in the Device Console or via SNMP, verify the
    stored values and restart the device.
 
 > For an SNMP reboot, send two signals within 10 seconds. Confirm that the device comes back online.
@@ -916,14 +1015,14 @@ snmpset -v2c -c private 192.168.1.40 1.3.6.1.4.1.20738.45.46.1.65520.0 s true
 
 | Symptom | Checks |
 | --- | --- |
-| SNMP manager cannot reach the gateway | &nbsp;&nbsp;• Confirm that the SNMP manager can reach the gateway's IP address. See [Section 3](#3-network-configuration-and-services).<br>&nbsp;&nbsp;• Check the SNMP port and access credentials configured on the gateway. See [Section 4.2.5](#425-snmp). |
-| SNMP responds but the value is stale or zero | &nbsp;&nbsp;• Check the latest polling result in `TABLE_DEVICES_OUTPUT`. See [Section 5.7](#57-verify-modbus-polled-data-in-table_devices_output).<br>&nbsp;&nbsp;• Compare `DEVICE_ID`, `REG_ADDR`, and `FUNC_CODE` in the mapping with the Modbus device's register map. See [Section 5.5](#55-configure-modbus-mapping-in-table_devices_input).<br>&nbsp;&nbsp;• Confirm that the queried OID matches the mapping's `OID_COLUMN`. See [Section 4.2.5.1](#4251-scalar-instance-object-id). |
-| SNMP GET returns `No Such Object` or `No Such Instance` | &nbsp;&nbsp;• Run `snmpwalk` on the configured enterprise branch and use the full OID it returns. See [Section 5.8](#58-verify-modbus-polled-data-via-snmp).<br>&nbsp;&nbsp;• For an individual value, include the final `.0` instance suffix. See [Section 4.2.5.1](#4251-scalar-instance-object-id). |
-| No Modbus response | &nbsp;&nbsp;• Check the RS-485 wiring and field-device connection. See [Section 5.1](#51-connect-the-modbus-bp02-to-the-gateway).<br>&nbsp;&nbsp;• Check the device's Modbus communication requirements against its register map or datasheet. See [Section 5.1](#51-connect-the-modbus-bp02-to-the-gateway).<br>&nbsp;&nbsp;• Match `DEVICE_ID`, `REG_ADDR`, and `FUNC_CODE` to the device's register map. See [Section 5.5](#55-configure-modbus-mapping-in-table_devices_input). |
+| SNMP manager cannot reach the gateway | &nbsp;&nbsp;• Confirm that the SNMP manager can reach the gateway's IP address. See [Section 3](#3-network-configuration-and-services).<br>&nbsp;&nbsp;• Check the SNMP port and access credentials configured on the gateway. See [Section 4.2.6](#426-snmp). |
+| SNMP responds but the value is stale or zero | &nbsp;&nbsp;• Check the latest polling result in `TABLE_DEVICES_OUTPUT`. See [Section 5.7](#57-verify-modbus-polled-data-in-table_devices_output).<br>&nbsp;&nbsp;• Compare `DEVICE_ID`, `REG_ADDR`, and `FUNC_CODE` in the mapping with the Modbus device's register map. See [Section 5.5](#55-configure-modbus-mapping-in-table_devices_input).<br>&nbsp;&nbsp;• Confirm that the queried OID matches the mapping's `OID_COLUMN`. See [Section 4.2.6.1](#4261-scalar-instance-object-id). |
+| SNMP GET returns `No Such Object` or `No Such Instance` | &nbsp;&nbsp;• Run `snmpwalk` on the configured enterprise branch and use the full OID it returns. See [Section 5.8](#58-verify-modbus-polled-data-via-snmp).<br>&nbsp;&nbsp;• For an individual value, include the final `.0` instance suffix. See [Section 4.2.6.1](#4261-scalar-instance-object-id). |
+| No Modbus response | &nbsp;&nbsp;• Check the RS-485 wiring and field-device connection. See [Section 5.1](#51-connect-the-modbus-bp02-to-the-gateway).<br>&nbsp;&nbsp;• Check that the `baud rate`, `parity`, and `data bits` in **Settings > Serial** match the Modbus device. See [Section 4.2.4, Serial](#424-serial); consult the device's datasheet or manual for its required settings.<br>&nbsp;&nbsp;• Check the device's Modbus communication requirements against its register map or datasheet. See [Section 5.1](#51-connect-the-modbus-bp02-to-the-gateway).<br>&nbsp;&nbsp;• Match `DEVICE_ID`, `REG_ADDR`, and `FUNC_CODE` to the device's register map. See [Section 5.5](#55-configure-modbus-mapping-in-table_devices_input). |
 | `TABLE_DEVICES_OUTPUT` is empty | &nbsp;&nbsp;• Add a mapping to `TABLE_DEVICES_INPUT`. See [Section 5.5](#55-configure-modbus-mapping-in-table_devices_input).<br>&nbsp;&nbsp;• Restart the device to apply the mapping. See [Section 4.4.1](#441-reboot-device).<br>&nbsp;&nbsp;• Check the polling interval, then wait for a poll and refresh the table. See [Sections 4.2.3](#423-config) and [5.7](#57-verify-modbus-polled-data-in-table_devices_output). |
 | Cannot add another Modbus mapping | &nbsp;&nbsp;• `TABLE_DEVICES_INPUT` supports up to 30 mappings. See [Section 4.1](#41-database).<br>&nbsp;&nbsp;• Remove an unused mapping before adding another one. See [Section 5.5](#55-configure-modbus-mapping-in-table_devices_input). |
 | Polling is too slow or does not start as expected | &nbsp;&nbsp;• Check **Settings > Config > Polling Interval**. The supported range is 0.1 to 60 seconds. See [Section 4.2.3](#423-config). |
-| SNMP SET fails | &nbsp;&nbsp;• Check that the SNMPv2c write community is not empty and matches the configured value, or that the SNMPv3 security credentials match. See [Section 4.2.5](#425-snmp).<br>&nbsp;&nbsp;• Confirm that the SNMP manager is authorized to access the gateway. See [Section 3](#3-network-configuration-and-services).<br>&nbsp;&nbsp;• Check that the Modbus write mapping is configured correctly. See [Section 5.5](#55-configure-modbus-mapping-in-table_devices_input).<br>&nbsp;&nbsp;• Confirm that the field device accepts the register, function code, and value. See [Section 5.9](#59-write-data-to-modbus). |
+| SNMP SET fails | &nbsp;&nbsp;• Check that the SNMPv2c write community is not empty and matches the configured value, or that the SNMPv3 security credentials match. See [Section 4.2.6](#426-snmp).<br>&nbsp;&nbsp;• Confirm that the SNMP manager is authorized to access the gateway. See [Section 3](#3-network-configuration-and-services).<br>&nbsp;&nbsp;• Check that the Modbus write mapping is configured correctly. See [Section 5.5](#55-configure-modbus-mapping-in-table_devices_input).<br>&nbsp;&nbsp;• Confirm that the field device accepts the register, function code, and value. See [Section 5.9](#59-write-data-to-modbus). |
 | SNMP response OID `65534` returns `IDLE` | &nbsp;&nbsp;• Run the response query within 30 seconds of the `snmpset` command; the response then resets to `IDLE`. See [Section 5.9.3](#593-verify-snmp-write-response). |
 | Device does not reboot through SNMP | &nbsp;&nbsp;• Send `true` to `SYS_REBOOT_DEVICE` twice within 10 seconds. The first signal starts the confirmation timer. See [Section 5.10.5](#5105-reboot-device-via-snmp). |
 | Default initialization did not take effect | &nbsp;&nbsp;• Restart the device after **Initialize Settings** or an MD-button reset. See [Section 4.4.2](#442-initialize-settings). |
